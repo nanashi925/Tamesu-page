@@ -1,0 +1,840 @@
+/* ===== リセット & 基本設定 ===== */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-night: #0a0e27;
+  --bg-card: rgba(255, 255, 255, 0.08);
+  --bg-card-hover: rgba(255, 255, 255, 0.12);
+  --text-primary: #e8e0f0;
+  --text-secondary: #a89cc0;
+  --accent: #f0c060;
+  --accent-glow: rgba(240, 192, 96, 0.3);
+  --bear-brown: #8B6914;
+  --bear-light: #C49A2A;
+  --bear-belly: #F5DEB3;
+  --bear-nose: #3a2010;
+  --bear-cheek: rgba(255, 150, 150, 0.5);
+  --btn-primary: #6c5ce7;
+  --btn-primary-hover: #7d6ff0;
+  --btn-secondary: #636e72;
+  --danger: #e17055;
+  --success: #00b894;
+}
+
+body {
+  font-family: 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'メイリオ', sans-serif;
+  background: var(--bg-night);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+#app {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 16px 100px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== 星空背景 ===== */
+#stars-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+  animation: twinkle var(--duration) ease-in-out infinite;
+  opacity: 0;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+
+/* ===== ヘッダー ===== */
+header {
+  text-align: center;
+  padding: 24px 0 8px;
+}
+
+header h1 {
+  font-size: 1.5rem;
+  color: var(--accent);
+  text-shadow: 0 0 20px var(--accent-glow);
+  margin-bottom: 4px;
+}
+
+#clock {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: var(--text-primary);
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+  letter-spacing: 2px;
+}
+
+/* ===== クマさん ===== */
+#bear-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 0;
+}
+
+#bear-container {
+  position: relative;
+  width: 160px;
+  height: 200px;
+  animation: bear-float 3s ease-in-out infinite;
+}
+
+@keyframes bear-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+#bear {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* 耳 */
+.ear {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  background: var(--bear-brown);
+  border-radius: 50%;
+  top: 8px;
+  z-index: 1;
+}
+
+.ear-left { left: 16px; }
+.ear-right { right: 16px; }
+
+.ear-inner {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  background: var(--bear-light);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* 顔 */
+.face {
+  position: absolute;
+  width: 120px;
+  height: 110px;
+  background: var(--bear-brown);
+  border-radius: 50% 50% 45% 45%;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+/* 目 */
+.eye {
+  position: absolute;
+  width: 20px;
+  height: 22px;
+  background: #fff;
+  border-radius: 50%;
+  top: 35px;
+}
+
+.eye-left { left: 25px; }
+.eye-right { right: 25px; }
+
+.pupil {
+  position: absolute;
+  width: 12px;
+  height: 14px;
+  background: #1a1a2e;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: all 0.3s ease;
+}
+
+.pupil::after {
+  content: '';
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: #fff;
+  border-radius: 50%;
+  top: 3px;
+  right: 1px;
+}
+
+/* 鼻 */
+.nose {
+  position: absolute;
+  width: 18px;
+  height: 12px;
+  background: var(--bear-nose);
+  border-radius: 50% 50% 50% 50%;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* 口 */
+.mouth {
+  position: absolute;
+  width: 24px;
+  height: 10px;
+  border-bottom: 3px solid var(--bear-nose);
+  border-radius: 0 0 50% 50%;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* ほっぺ */
+.cheek {
+  position: absolute;
+  width: 22px;
+  height: 14px;
+  background: var(--bear-cheek);
+  border-radius: 50%;
+  bottom: 28px;
+}
+
+.cheek-left { left: 10px; }
+.cheek-right { right: 10px; }
+
+/* 体 */
+.body {
+  position: absolute;
+  width: 130px;
+  height: 80px;
+  background: var(--bear-brown);
+  border-radius: 50% 50% 50% 50%;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+.belly {
+  position: absolute;
+  width: 90px;
+  height: 60px;
+  background: var(--bear-belly);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -45%);
+}
+
+.arm {
+  position: absolute;
+  width: 36px;
+  height: 50px;
+  background: var(--bear-brown);
+  border-radius: 50% 50% 45% 45%;
+  top: -5px;
+}
+
+.arm-left {
+  left: -12px;
+  transform: rotate(15deg);
+}
+
+.arm-right {
+  right: -12px;
+  transform: rotate(-15deg);
+}
+
+/* クマさん 怒りモード */
+#bear.angry .mouth {
+  border-bottom: none;
+  border-top: 3px solid var(--bear-nose);
+  border-radius: 50% 50% 0 0;
+  height: 8px;
+  width: 20px;
+}
+
+#bear.angry .eye {
+  height: 18px;
+}
+
+#bear.angry .arm-left {
+  transform: rotate(-30deg) translateY(-15px);
+  transition: transform 0.3s ease;
+}
+
+#bear.angry .arm-right {
+  transform: rotate(30deg) translateY(-15px);
+  transition: transform 0.3s ease;
+}
+
+/* クマさん 眠いモード */
+#bear.sleepy .eye {
+  height: 6px;
+  top: 42px;
+}
+
+#bear.sleepy .pupil {
+  display: none;
+}
+
+/* 吹き出し */
+#speech-bubble {
+  background: var(--bg-card);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  padding: 16px 20px;
+  margin-top: 16px;
+  position: relative;
+  max-width: 340px;
+  text-align: center;
+  animation: bubble-appear 0.5s ease;
+}
+
+#speech-bubble::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-bottom: 10px solid rgba(255, 255, 255, 0.15);
+}
+
+@keyframes bubble-appear {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#bear-message {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text-primary);
+}
+
+/* ===== ナビゲーション ===== */
+#tab-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  background: rgba(10, 14, 39, 0.95);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 8px 12px;
+  z-index: 100;
+}
+
+.tab-btn {
+  flex: 1;
+  max-width: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  padding: 6px 4px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.7rem;
+}
+
+.tab-btn.active {
+  color: var(--accent);
+  background: var(--accent-glow);
+}
+
+.tab-icon {
+  font-size: 1.3rem;
+}
+
+.tab-label {
+  font-size: 0.65rem;
+}
+
+/* ===== メインコンテンツ ===== */
+main {
+  padding-top: 8px;
+}
+
+.tab-content {
+  display: none;
+  animation: fade-in 0.3s ease;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.card {
+  background: var(--bg-card);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.card h2 {
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+  color: var(--accent);
+}
+
+.card h3 {
+  font-size: 0.95rem;
+  margin: 16px 0 8px;
+  color: var(--text-secondary);
+}
+
+.description {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+
+/* ===== ボタン ===== */
+.btn {
+  display: inline-block;
+  padding: 10px 24px;
+  background: var(--btn-primary);
+  color: #fff;
+  border: none;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.btn:hover {
+  background: var(--btn-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(108, 92, 231, 0.4);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: var(--btn-secondary);
+}
+
+.btn-secondary:hover {
+  background: #74808a;
+  box-shadow: 0 4px 15px rgba(99, 110, 114, 0.4);
+}
+
+/* ===== ホームタブ ===== */
+#sleep-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+}
+
+#status-indicator {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 10px var(--success);
+  flex-shrink: 0;
+}
+
+#status-indicator.warning {
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+#status-indicator.danger {
+  background: var(--danger);
+  box-shadow: 0 0 10px var(--danger);
+  animation: pulse-danger 1s ease-in-out infinite;
+}
+
+@keyframes pulse-danger {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+#status-text {
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+/* リマインダー設定 */
+#reminder-setting {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+#reminder-setting label {
+  font-size: 0.85rem;
+  width: 100%;
+}
+
+input[type="time"],
+input[type="date"] {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--text-primary);
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-family: inherit;
+}
+
+input[type="time"]:focus,
+input[type="date"]:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+#reminder-status {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* ===== 豆知識タブ ===== */
+#trivia-card {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 16px;
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#trivia-text {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  text-align: center;
+}
+
+/* ===== 呼吸法タブ ===== */
+#breathing-circle {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(108, 92, 231, 0.3), rgba(108, 92, 231, 0.05));
+  border: 3px solid rgba(108, 92, 231, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 24px auto;
+  transition: transform 4s ease-in-out, border-color 0.5s ease;
+}
+
+#breathing-circle.inhale {
+  transform: scale(1.3);
+  border-color: rgba(0, 184, 148, 0.7);
+  background: radial-gradient(circle, rgba(0, 184, 148, 0.3), rgba(0, 184, 148, 0.05));
+}
+
+#breathing-circle.hold {
+  transform: scale(1.3);
+  border-color: rgba(240, 192, 96, 0.7);
+  background: radial-gradient(circle, rgba(240, 192, 96, 0.3), rgba(240, 192, 96, 0.05));
+}
+
+#breathing-circle.exhale {
+  transform: scale(1);
+  border-color: rgba(108, 92, 231, 0.5);
+  transition: transform 8s ease-in-out;
+}
+
+#breathing-inner {
+  text-align: center;
+}
+
+#breathing-text {
+  display: block;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+#breathing-count {
+  display: block;
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--accent);
+}
+
+#breathing-instruction {
+  text-align: center;
+  min-height: 40px;
+}
+
+#breathing-btn {
+  display: block;
+  margin: 0 auto 16px;
+}
+
+/* ===== BGMタブ ===== */
+#sound-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.sound-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 16px 12px;
+  background: rgba(0, 0, 0, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+  font-size: 0.85rem;
+}
+
+.sound-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.sound-btn.active {
+  border-color: var(--accent);
+  background: rgba(240, 192, 96, 0.1);
+  box-shadow: 0 0 15px var(--accent-glow);
+}
+
+.sound-icon {
+  font-size: 2rem;
+}
+
+#volume-control {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+#volume-control label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+input[type="range"] {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.15);
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+#stop-all-btn {
+  display: block;
+  margin: 0 auto;
+}
+
+/* ===== 日記タブ ===== */
+#diary-form {
+  margin-bottom: 16px;
+}
+
+.diary-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.diary-row label {
+  font-size: 0.85rem;
+  white-space: nowrap;
+  min-width: 90px;
+}
+
+#quality-stars {
+  display: flex;
+  gap: 4px;
+}
+
+.star-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  opacity: 0.3;
+  transition: all 0.2s ease;
+  padding: 2px;
+}
+
+.star-btn.active {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+#save-diary-btn {
+  display: block;
+  margin: 8px auto 0;
+}
+
+/* 日記一覧 */
+.diary-entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+  margin-bottom: 8px;
+  font-size: 0.8rem;
+}
+
+.diary-entry-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.diary-entry-date {
+  color: var(--accent);
+  font-weight: bold;
+}
+
+.diary-entry-time {
+  color: var(--text-secondary);
+}
+
+.diary-entry-stars {
+  font-size: 0.9rem;
+}
+
+.diary-entry-delete {
+  background: none;
+  border: none;
+  color: var(--danger);
+  cursor: pointer;
+  font-size: 0.8rem;
+  padding: 4px 8px;
+  border-radius: 8px;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+.diary-entry-delete:hover {
+  opacity: 1;
+}
+
+#diary-list:empty::after {
+  content: 'まだ記録がないよ。今日から始めよう！';
+  display: block;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  padding: 20px;
+}
+
+/* ===== レスポンシブ ===== */
+@media (max-width: 360px) {
+  #app {
+    padding: 0 12px 100px;
+  }
+
+  #clock {
+    font-size: 2rem;
+  }
+
+  #bear-container {
+    width: 130px;
+    height: 170px;
+  }
+
+  .ear {
+    width: 36px;
+    height: 36px;
+  }
+
+  .ear-inner {
+    width: 22px;
+    height: 22px;
+  }
+
+  .face {
+    width: 100px;
+    height: 92px;
+  }
+
+  .body {
+    width: 110px;
+    height: 68px;
+  }
+
+  .belly {
+    width: 76px;
+    height: 50px;
+  }
+}
