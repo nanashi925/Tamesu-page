@@ -53,6 +53,18 @@ function initTabs() {
   const buttons = document.querySelectorAll('.tab-btn');
   const contents = document.querySelectorAll('.tab-content');
 
+  // localStorageから前回のタブを復元
+  const savedTab = localStorage.getItem('kuma-active-tab');
+  if (savedTab) {
+    const savedBtn = document.querySelector(`.tab-btn[data-tab="${savedTab}"]`);
+    if (savedBtn) {
+      buttons.forEach(b => b.classList.remove('active'));
+      contents.forEach(c => c.classList.remove('active'));
+      savedBtn.classList.add('active');
+      document.getElementById('tab-' + savedTab).classList.add('active');
+    }
+  }
+
   buttons.forEach(btn => {
     btn.addEventListener('click', () => {
       const tab = btn.dataset.tab;
@@ -62,6 +74,9 @@ function initTabs() {
 
       btn.classList.add('active');
       document.getElementById('tab-' + tab).classList.add('active');
+
+      // タブ選択を保存
+      localStorage.setItem('kuma-active-tab', tab);
     });
   });
 }
@@ -349,6 +364,12 @@ function initBGM() {
   const volumeSlider = document.getElementById('volume-slider');
   const stopBtn = document.getElementById('stop-all-btn');
 
+  // localStorageから音量を復元
+  const savedVolume = localStorage.getItem('kuma-volume');
+  if (savedVolume !== null) {
+    volumeSlider.value = savedVolume;
+  }
+
   buttons.forEach(btn => {
     btn.addEventListener('click', () => {
       const sound = btn.dataset.sound;
@@ -367,6 +388,8 @@ function initBGM() {
     Object.values(activeSounds).forEach(s => {
       if (s.gain) s.gain.gain.value = volume;
     });
+    // 音量を保存
+    localStorage.setItem('kuma-volume', e.target.value);
   });
 
   stopBtn.addEventListener('click', () => {
